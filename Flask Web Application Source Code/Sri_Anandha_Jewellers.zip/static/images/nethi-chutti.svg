@@ -1,0 +1,48 @@
+<svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldG8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#B8860B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B8860B;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="#FFFDF0" />
+  <path d="M30,30 Q300,0 570,30 T570,570 T30,570 T30,30 Z" fill="none" stroke="#B8860B" stroke-width="8" />
+  <path d="M30,30 Q300,10 570,30 T570,570 T30,570 T30,30 Z" fill="none" stroke="#FFD700" stroke-width="2" />
+  
+  <!-- Nethi Chutti forehead ornament -->
+  <g transform="translate(300, 300)">
+    <!-- Central sun motif -->
+    <circle cx="0" cy="0" r="40" fill="url(#sunG)" stroke="#8B4513" stroke-width="3" />
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#FFFDF0" stroke-width="2" />
+    <!-- Sun rays -->
+    <g stroke="#B8860B" stroke-width="3">
+      <line x1="0" y1="-45" x2="0" y2="-55" />
+      <line x1="0" y1="45" x2="0" y2="55" />
+      <line x1="-45" y1="0" x2="-55" y2="0" />
+      <line x1="45" y1="0" x2="55" y2="0" />
+      <line x1="-32" y1="-32" x2="-39" y2="-39" />
+      <line x1="32" y1="-32" x2="39" y2="-39" />
+      <line x1="-32" y1="32" x2="-39" y2="39" />
+      <line x1="32" y1="32" x2="39" y2="39" />
+    </g>
+    
+    <!-- Side chains -->
+    <path d="M-100,-30 Q-130,-60 -100,-90" fill="none" stroke="#B8860B" stroke-width="4" />
+    <path d="M100,-30 Q130,-60 100,-90" fill="none" stroke="#B8860B" stroke-width="4" />
+    <path d="M-90,-30 Q-120,-50 -90,-70" fill="none" stroke="#FFD700" stroke-width="2" />
+    <path d="M90,-30 Q120,-50 90,-70" fill="none" stroke="#FFD700" stroke-width="2" />
+    
+    <!-- Hanging elements -->
+    <circle cx="-60" cy="-100" r="8" fill="url(#goldG8)" stroke="#8B4513" stroke-width="2" />
+    <circle cx="60" cy="-100" r="8" fill="url(#goldG8)" stroke="#8B4513" stroke-width="2" />
+    <circle cx="0" cy="-110" r="10" fill="url(#goldG8)" stroke="#8B4513" stroke-width="2" />
+  </g>
+  
+  <text x="300" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#8B0000" font-weight="bold">Nethi Chutti (Maang Tikka)</text>
+  <text x="300" y="565" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#B8860B">22K Gold &#8226; 8g</text>
+</svg>

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout | Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+    <section class="checkout-container">
+        <div class="checkout-header">
+            <h2>Checkout</h2>
+            <p>Review your order and enter delivery details</p>
+        </div>
+
+        <div class="order-items">
+            <h3 style="color: var(--maroon); margin-bottom: 1rem;">Order Items</h3>
+            {% for product in products %}
+            <div class="order-item">
+                <span>{{ product.name }} x {{ product.quantity }}</span>
+                <span>&#8377; {{ product.price * product.quantity }}</span>
+            </div>
+            {% endfor %}
+            <div class="order-total">
+                Total: &#8377; {{ total }}
+            </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('checkout') }}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <textarea id="address" name="address" rows="3" required placeholder="House No, Street, Area, City, State, Pincode"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="pincode">Pincode</label>
+                <input type="text" id="pincode" name="pincode" required placeholder="600001">
+            </div>
+            <button type="submit" class="btn-checkout">Place Order</button>
+        </form>
+    </section>
+{% endblock %}

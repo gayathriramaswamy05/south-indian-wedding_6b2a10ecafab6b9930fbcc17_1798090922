@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart | Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+    <section class="cart-container">
+        <div class="cart-header">
+            <h2>Your Shopping Cart</h2>
+            <a href="{{ url_for('collections') }}" class="btn-outline">Continue Shopping</a>
+        </div>
+
+        {% if products %}
+        <div class="cart-items">
+            {% for product in products %}
+            <div class="cart-item" data-id="{{ product.id }}">
+                <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" class="cart-item-image">
+                <div>
+                    <div class="cart-item-name">{{ product.name }}</div>
+                    <div style="color:#666; font-size:0.9rem;">{{ product.purity }} &bull; {{ product.weight }}</div>
+                </div>
+                <div class="cart-item-price">&#8377; {{ product.price }}</div>
+                <div class="cart-item-qty">
+                    <select onchange="updateCartQuantity({{ product.id }}, this.value)">
+                        {% for i in range(1, 11) %}
+                        <option value="{{ i }}" {% if i == product.quantity %}selected{% endif %}>{{ i }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="cart-item-total">&#8377; {{ product.price * product.quantity }}</div>
+                <button class="remove-btn" onclick="removeFromCart({{ product.id }})">Remove</button>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="cart-total-row">
+                <span>Total ({{ products|sum(attribute='quantity') }} items):</span>
+                <span>&#8377; {{ total }}</span>
+            </div>
+            <a href="{{ url_for('checkout') }}" class="btn-checkout">Proceed to Checkout</a>
+        </div>
+        {% else %}
+        <div class="empty-cart">
+            <h3>Your cart is empty</h3>
+            <p>No items added yet.</p>
+            <a href="{{ url_for('collections') }}" class="btn">Browse Collections</a>
+        </div>
+        {% endif %}
+    </section>
+{% endblock %}
+
+<script>
+    function updateCartQuantity(productId, qty) {
+        fetch('/api/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId, quantity: parseInt(qty) - 1 })
+        }).then(r => r.json()).then(data => {
+            if (data.success) {
+                updateCounts();
+            }
+        });
+    }
+
+    function removeFromCart(productId) {
+        if (confirm('Remove this item from cart?')) {
+            fetch('/api/cart/remove', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: productId })
+            }).then(r => r.json()).then(data => {
+                if (data.success) {
+                    updateCounts();
+                    location.reload();
+                }
+            });
+        }
+    }
+</script>

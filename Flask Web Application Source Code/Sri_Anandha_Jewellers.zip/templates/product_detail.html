@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} | Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+    <section class="product-detail">
+        <div class="product-detail-image">
+            <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+        </div>
+        <div class="product-detail-info">
+            <h2>{{ product.name }}</h2>
+            <div class="product-detail-category">{{ product.category.replace('_', ' ') | title }}</div>
+            <div class="product-detail-price">&#8377; {{ product.price }}</div>
+            <div class="product-detail-description">{{ product.description }}</div>
+            
+            <div class="product-detail-specs">
+                <p><strong>Purity:</strong> {{ product.purity }}</p>
+                <p><strong>Weight:</strong> {{ product.weight }}</p>
+                <p><strong>Availability:</strong> {% if product.in_stock %}In Stock{% else %}Out of Stock{% endif %}</p>
+            </div>
+
+            <div class="product-detail-actions">
+                <div class="qty-selector">
+                    <label for="qty">Quantity:</label>
+                    <select id="qty">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+                <button class="btn btn-add" onclick="addToCart({{ product.id }})">Add to Cart</button>
+                <button class="btn btn-outline" onclick="toggleWishlist({{ product.id }}, this)">&#10084; Wishlist</button>
+            </div>
+        </div>
+    </div>
+{% endblock %}

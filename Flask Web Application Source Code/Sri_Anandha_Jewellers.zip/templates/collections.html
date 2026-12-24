@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Collections | Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+    <section class="filters-bar">
+        <h3>Filter by Category</h3>
+        <div style="flex:1; min-width:250px;">
+            <input type="text" class="search-box-input" placeholder="Search jewellery..." 
+                   value="{{ search }}" onkeyup="filterProducts(this.value)">
+        </div>
+        {% for cat in categories %}
+        <button class="filter-chip {% if cat == selected %}active{% endif %}" 
+                onclick="location.href='{{ url_for('collections') }}?category={{ cat }}'">
+            {{ cat.replace('_', ' ') | title }}
+        </button>
+        {% endfor %}
+    </section>
+
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card" data-id="{{ product.id }}">
+            <div class="product-image">
+                <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+            </div>
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="product-meta">
+                    <span>{{ product.purity }} &bull; {{ product.weight }}</span>
+                    <span>&#8377; {{ product.price }}</span>
+                </div>
+                <div class="product-actions">
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn-small btn-view">View Details</a>
+                    <button class="btn-small btn-add" data-id="{{ product.id }}">Add to Cart</button>
+                    <button class="btn-small btn-wish" data-id="{{ product.id }}">&#10084; Wish</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if not products %}
+    <div style="text-align:center; padding: 3rem; color: #666;">
+        <p>No products found.</p>
+        <a href="{{ url_for('collections') }}" class="btn">Clear Filters</a>
+    </div>
+    {% endif %}
+{% endblock %}
+
+<script>
+    function filterProducts(query) {
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(card => {
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            const desc = card.querySelector('p').textContent.toLowerCase();
+            if (title.includes(query.toLowerCase()) || desc.includes(query.toLowerCase())) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>

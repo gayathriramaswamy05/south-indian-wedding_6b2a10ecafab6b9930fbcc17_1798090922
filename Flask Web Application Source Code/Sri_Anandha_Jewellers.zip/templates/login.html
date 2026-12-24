@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+    <section class="auth-container">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-auth">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                Don't have an account? <a href="{{ url_for('register') }}">Register here</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,24 @@
+<svg width="500" height="400" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldCat1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B8860B;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="500" height="400" fill="#FFFDF0" />
+  <path d="M20,20 Q250,0 480,20 T480,380 T20,380 T20,20 Z" fill="none" stroke="#B8860B" stroke-width="6" />
+  
+  <!-- Multiple necklace motifs -->
+  <g transform="translate(250, 200)">
+    <path d="M-120,0 Q0,-60 120,0" fill="none" stroke="url(#goldCat1)" stroke-width="5" />
+    <circle cx="-80" cy="0" r="18" fill="url(#goldCat1)" stroke="#8B4513" stroke-width="2" />
+    <circle cx="-40" cy="0" r="18" fill="url(#goldCat1)" stroke="#8B4513" stroke-width="2" />
+    <circle cx="0" cy="0" r="22" fill="url(#goldCat1)" stroke="#8B4513" stroke-width="2" />
+    <circle cx="40" cy="0" r="18" fill="url(#goldCat1)" stroke="#8B4513" stroke-width="2" />
+    <circle cx="80" cy="0" r="18" fill="url(#goldCat1)" stroke="#8B4513" stroke-width="2" />
+    <path d="M-100,40 Q0,80 100,40" fill="none" stroke="#B8860B" stroke-width="3" />
+  </g>
+  
+  <text x="250" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#8B0000" font-weight="bold">Necklaces</text>
+  <text x="250" y="360" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#B8860B">Temple &#8226; Kasu Mala &#8226; Mango Mala</text>
+</svg>

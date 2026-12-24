@@ -1,0 +1,42 @@
+<svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldG5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#B8860B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#FFFDF0" />
+  <path d="M30,30 Q300,0 570,30 T570,570 T30,570 T30,30 Z" fill="none" stroke="#B8860B" stroke-width="8" />
+  <path d="M30,30 Q300,10 570,30 T570,570 T30,570 T30,30 Z" fill="none" stroke="#FFD700" stroke-width="2" />
+  
+  <!-- Stack of 8 gold bangles -->
+  <g transform="translate(300, 300)">
+    <!-- Outer bangles -->
+    <circle cx="0" cy="0" r="130" fill="none" stroke="url(#goldG5)" stroke-width="14" stroke-dasharray="100,20" />
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#B8860B" stroke-width="10" stroke-dasharray="90,15" />
+    <circle cx="0" cy="0" r="90" fill="none" stroke="url(#goldG5)" stroke-width="12" stroke-dasharray="80,15" />
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#B8860B" stroke-width="10" stroke-dasharray="70,10" />
+    <circle cx="0" cy="0" r="50" fill="none" stroke="url(#goldG5)" stroke-width="11" stroke-dasharray="60,10" />
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#B8860B" stroke-width="8" stroke-dasharray="50,8" />
+    
+    <!-- Temple design on bangles -->
+    <path d="M-100,-10 Q0,-40 100,-10" fill="none" stroke="#8B4513" stroke-width="2" opacity="0.6" />
+    <path d="M-80,10 Q0,-10 80,10" fill="none" stroke="#8B4513" stroke-width="2" opacity="0.6" />
+    <path d="M-60,30 Q0,-10 60,30" fill="none" stroke="#8B4513" stroke-width="2" opacity="0.6" />
+    <path d="M-40,50 Q0,30 40,50" fill="none" stroke="#8B4513" stroke-width="2" opacity="0.6" />
+    
+    <!-- Center accent -->
+    <circle cx="0" cy="0" r="15" fill="url(#goldG5)" stroke="#8B4513" stroke-width="3" />
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#FFFDF0" stroke-width="1" />
+  </g>
+  
+  <!-- Decorative elements -->
+  <g fill="#8B4513" opacity="0.3">
+    <path d="M80,520 Q100,490 120,520 Q100,550 80,520 Z" />
+    <path d="M480,520 Q500,490 520,520 Q500,550 480,520 Z" />
+  </g>
+  
+  <text x="300" y="550" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8B0000" font-weight="bold">Gold Bangles Set</text>
+  <text x="300" y="575" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#B8860B">22K Gold &#8226; 28g &#8226; 8 Pieces</text>
+</svg>

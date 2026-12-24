@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Sri Anandha Jewellers | Home{% endblock %}
+
+{% block content %}
+    <section class="hero" style="background-image: url('{{ url_for('static', filename='images/hero-jewellery.jpg') }}');">
+        <h2>Timeless Elegance. Timeless Gold.</h2>
+        <p>Discover handcrafted temple jewellery, mango malas, kasu malas, and bridal collections crafted with 22K purity and tradition.</p>
+        <a href="{{ url_for('collections') }}" class="btn">Explore Collections</a>
+    </section>
+
+    <section class="category-section">
+        <div class="category-container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <a href="{{ url_for('collections') }}?category=bangles" class="category-card">
+                    <div class="category-image">
+                        <img src="{{ url_for('static', filename='images/category-bangles.jpg') }}" alt="Bangles">
+                    </div>
+                    <span class="category-name">Bangles</span>
+                </a>
+                <a href="{{ url_for('collections') }}?category=head_ornament" class="category-card">
+                    <div class="category-image">
+                        <img src="{{ url_for('static', filename='images/category-bridal.jpg') }}" alt="Bridal Jewellery">
+                    </div>
+                    <span class="category-name">Bridal Jewellery</span>
+                </a>
+                <a href="{{ url_for('collections') }}?category=earrings" class="category-card">
+                    <div class="category-image">
+                        <img src="{{ url_for('static', filename='images/category-earrings.jpg') }}" alt="Earrings">
+                    </div>
+                    <span class="category-name">Earrings</span>
+                </a>
+                <a href="{{ url_for('collections') }}?category=necklace" class="category-card">
+                    <div class="category-image">
+                        <img src="{{ url_for('static', filename='images/category-kasu-mala.jpg') }}" alt="Kasu Mala">
+                    </div>
+                    <span class="category-name">Kasu Mala</span>
+                </a>
+                <a href="{{ url_for('collections') }}?category=necklace" class="category-card">
+                    <div class="category-image">
+                        <img src="{{ url_for('static', filename='images/category-necklaces.jpg') }}" alt="Necklaces">
+                    </div>
+                    <span class="category-name">Necklaces</span>
+                </a>
+                <a href="{{ url_for('collections') }}?category=waist_belt" class="category-card">
+                    <div class="category-image">
+                        <img src="{{ url_for('static', filename='images/category-vaddanam.jpg') }}" alt="Vaddanam">
+                    </div>
+                    <span class="category-name">Vaddanam</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="intro">
+        <h3>About Sri Anandha Jewellers</h3>
+        <p>
+            Welcome to Sri Anandha Jewellers, where heritage meets craftsmanship.
+            We specialise in authentic South Indian traditional jewellery — from temple designs to
+            contemporary bridal sets — each piece hallmarked and crafted with care.
+        </p>
+    </section>
+
+    <section class="intro" style="margin-top: 2rem;">
+        <h3>Featured Collections</h3>
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card" data-id="{{ product.id }}">
+                <div class="product-image">
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <div class="product-meta">
+                        <span>{{ product.purity }} &bull; {{ product.weight }}</span>
+                        <span>&#8377; {{ product.price }}</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add" data-id="{{ product.id }}">Add to Cart</button>
+                        <button class="btn-small btn-wish" data-id="{{ product.id }}">&#10084; Wish</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

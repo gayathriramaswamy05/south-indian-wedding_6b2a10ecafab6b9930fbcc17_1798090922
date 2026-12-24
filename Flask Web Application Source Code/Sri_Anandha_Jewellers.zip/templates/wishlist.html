@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Wishlist | Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+    <section class="wishlist-container">
+        <h2 style="color: var(--maroon); margin-bottom: 2rem;">Your Wishlist</h2>
+
+        {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card" data-id="{{ product.id }}">
+                <div class="product-image">
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <div class="product-meta">
+                        <span>{{ product.purity }} &bull; {{ product.weight }}</span>
+                        <span>&#8377; {{ product.price }}</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn-small btn-add">View Details</a>
+                        <button class="btn-small btn-add" onclick="addToCart({{ product.id }})">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-wishlist">
+            <h3>Your wishlist is empty</h3>
+            <p>Add your favourite jewellery pieces to your wishlist.</p>
+            <a href="{{ url_for('collections') }}" class="btn">Browse Collections</a>
+        </div>
+        {% endif %}
+    </section>
+{% endblock %}

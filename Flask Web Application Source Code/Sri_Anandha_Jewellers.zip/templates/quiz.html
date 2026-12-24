@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Jewellery Knowledge Quiz | Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="quiz-container">
+    <div class="quiz-card">
+        <h2>Jewellery Knowledge Quiz</h2>
+        <p>Test your knowledge of South Indian traditional jewellery</p>
+        
+        {% if session.get('quiz_completed') %}
+            {% if session.get('quiz_score', 0) >= 7 %}
+                <div class="quiz-completed passed">
+                    <h3>Congratulations!</h3>
+                    <p>You scored {{ session.quiz_score }} out of {{ session.total }}</p>
+                    <p class="coupon-code">Your 10% discount coupon: <strong>{{ session.quiz_coupon }}</strong></p>
+                    <button class="btn btn-auth" onclick="navigateToCheckout()">Apply Coupon at Checkout</button>
+                    <a href="{{ url_for('home') }}" class="btn btn-outline">Return Home</a>
+                </div>
+            {% else %}
+                <div class="quiz-completed failed">
+                    <h3>Quiz Completed</h3>
+                    <p>You scored {{ session.quiz_score }} out of {{ session.total }}</p>
+                    <p>Better luck next time! You can retry the quiz.</p>
+                    <a href="{{ url_for('quiz') }}" class="btn">Retry Quiz</a>
+                    <a href="{{ url_for('home') }}" class="btn btn-outline">Return Home</a>
+                </div>
+            {% endif %}
+        {% else %}
+            <form method="POST" action="{{ url_for('quiz_answer') }}">
+                <input type="hidden" name="question_number" value="{{ question_number }}">
+                <p><strong>{{ question.question }}</strong></p>
+                
+                <div class="options">
+                    {% for option in question.options %}
+                    <label class="option-label">
+                        <input type="radio" name="option" value="{{ loop.index0 }}" 
+                               {% if loop.index0 == (session.get('last_correct', -1)) %}checked{% endif %}>
+                        {{ option }}
+                    </label>
+                    {% endfor %}
+                </div>
+                
+                <div class="progress-bar">
+                    Question {{ question_number }} of {{ total }}
+                </div>
+                
+                <button type="submit" class="btn btn-add">Submit Answer</button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

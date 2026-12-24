@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sri Anandha Jewellers{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-top">
+            <div class="logo">
+                <h1>Sri Anandha Jewellers</h1>
+                <span class="tagline">Traditional South Indian Jewellery</span>
+            </div>
+            <div class="header-actions">
+                <a href="{{ url_for('wishlist') }}" class="wishlist-btn" id="wishlist-count">
+                    <span class="icon">&#10084;</span>
+                    <span class="count" id="wishlist-count-badge">0</span>
+                </a>
+                <a href="{{ url_for('cart') }}" class="cart-btn" id="cart-count">
+                    <span class="icon">&#128722;</span>
+                    <span class="count" id="cart-count-badge">0</span>
+                </a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('collections') }}">Collections</a></li>
+                <li><a href="{{ url_for('collections') }}?category=necklace">Necklaces</a></li>
+                <li><a href="{{ url_for('collections') }}?category=bangles">Bangles</a></li>
+                <li><a href="{{ url_for('collections') }}?category=earrings">Earrings</a></li>
+                <li><a href="{{ url_for('checkout') }}">Checkout</a></li>
+                <li><a href="{{ url_for('admin') }}">Admin</a></li>
+{% if session.get('user') %}
+    <li><a href="#">Welcome, {{ session['user']['full_name'] }}</a></li>
+{% else %}
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li><a href="{{ url_for('register') }}">Register</a></li>
+{% endif %}
+                <li><a href="{{ url_for('quiz') }}">Jewellery Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Sri Anandha Jewellers</h3>
+                <p>Exquisite traditional South Indian jewellery crafted with 22K gold and heritage.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('collections') }}">Collections</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+                <a href="{{ url_for('admin') }}">Admin Dashboard</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Sri Anandha Jewellers. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Load cart and wishlist counts on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/api/cart/count')
+                .then(r => r.json())
+                .then(data => {
+                    const el = document.getElementById('cart-count-badge');
+                    if (el) el.textContent = data.count;
+                });
+            fetch('/api/wishlist/count')
+                .then(r => r.json())
+                .then(data => {
+                    const el = document.getElementById('wishlist-count-badge');
+                    if (el) el.textContent = data.count;
+                });
+        });
+    </script>
+</body>
+</html>
